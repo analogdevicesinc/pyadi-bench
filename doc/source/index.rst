@@ -9,12 +9,12 @@ pyadi-bench: Lab Bench Instrument Controls in Python
 pyadi-bench is a Python package for controlling lab bench instruments. It is designed to be easy to use and to provide a consistent interface to a wide variety of instruments. pyadi-bench primarily uses the VISA standard for instrument communication, but supports other communication methods as well.
 
 
-.. image:: _static/pyadi-bench-logo-dark.svg?://
+.. image:: _static/pyadi-bench-logo-dark.svg
    :class: only-dark
    :width: 500px
    :alt: PyADI-Bench Logo
 
-.. image:: _static/pyadi-bench-logo.svg?://
+.. image:: _static/pyadi-bench-logo.svg
    :class: only-light
    :width: 500px
    :alt: PyADI-Bench Logo
