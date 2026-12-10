@@ -5,7 +5,7 @@ import os
 import adi
 import pytest
 
-import bench
+import adibench
 
 hardware = ["pluto", "pluto_rev_c"]
 
@@ -21,7 +21,7 @@ def test_iq_datafile_gen(iio_uri, tmpdir):
     data = dev.rx()
 
     filename = tmpdir.join("test_iq.csv")
-    bench.keysight.dwta.utils.data_to_iq_datafile(dev, data, tmpdir.join("test_iq.csv"))
+    adibench.keysight.dwta.utils.data_to_iq_datafile(dev, data, tmpdir.join("test_iq.csv"))
 
     # Check structure
     assert os.path.exists(filename)

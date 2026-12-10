@@ -1,4 +1,4 @@
-import bench.hittite as hittite
+import adibench.hittite as hittite
 
 # Connect to the device
 sg = hittite.HMCT2220()

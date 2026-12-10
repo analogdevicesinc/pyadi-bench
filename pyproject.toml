@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 
 [project]
-name = "pybench"
+name = "pyadi-bench"
 dynamic = ["version", "readme"]
 description = "Python interfaces for lab bench instruments"
 license = {text = "EPL-2.0"}
@@ -36,7 +36,7 @@ dependencies = [
 ]
 
 [tool.setuptools.dynamic]
-version = {attr = "bench.__version__"}
+version = {attr = "adibench.__version__"}
 readme = {file = "README.md", content-type = "text/markdown"}
 
 [tool.setuptools.packages.find]
@@ -46,20 +46,20 @@ exclude = ["tests*"]
 namespaces = true
 
 [project.scripts]
-pybenchiio = "bench.cli.iiotools:cli"
-pybench = "bench.cli.visatools:cli"
+pyadi-benchiio = "adibench.cli.iiotools:cli"
+pyadi-bench = "adibench.cli.visatools:cli"
 
 [project.optional-dependencies]
 cli = ["click", "pyadi-iio>=0.0.17", "requests"]
 web = ["fastapi[standard]", "uvicorn", "pydantic", "jinja2", "starlette"]
 
 [project.entry-points.pytest11]
-pybench = "bench.plugin"
+pyadi-bench = "adibench.plugin"
 
 [project.urls]
-homepage = "https://tfcollins.github.io/pybench/"
-documentation = "https://tfcollins.github.io/pybench/"
-repository = "https://github/tfcollins/pybench/"
+homepage = "https://analogdevicesinc.github.io/pyadi-bench/"
+documentation = "https://analogdevicesinc.github.io/pyadi-bench/"
+repository = "https://github.com/analogdevicesinc/pyadi-bench"
 
 [tool.isort]
 multi_line_output=3

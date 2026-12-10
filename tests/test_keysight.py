@@ -1,4 +1,4 @@
-from bench import keysight
+from adibench import keysight
 
 
 def test_e36233a_auto():

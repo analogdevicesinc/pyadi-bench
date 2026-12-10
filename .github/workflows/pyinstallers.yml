@@ -28,9 +28,9 @@ jobs:
                 pip install pyinstaller
             - name: Generate Windows executable
               run: |
-                  pyinstaller --onefile --name=pybenchiio cli.py
+                  pyinstaller --onefile --name=pyadi-benchiio cli.py
             - name: Upload Windows executable
               uses: actions/upload-artifact@v4
               with:
-                  name: pybenchiio
-                  path: dist/pybenchiio.exe
+                  name: pyadi-benchiio
+                  path: dist/pyadi-benchiio.exe
