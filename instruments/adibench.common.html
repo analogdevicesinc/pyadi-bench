@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Bases: object" name="description" />
+
+    <title>adibench.common module &#8212; pyadi-bench v0.0.1</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/style.css?v=632a43e7" />
+    <script async="async" src="../_static/app.umd.js?v=caf7608a"></script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Command Line Interface Tools" href="../cli.html" />
+    <link rel="prev" title="Rohde &amp; Schwarz SMA100A Signal Generator" href="adibench.rs.sma100a.html" />
+   
+  
+  
+  
+  <meta name="repository" content="pyadi-bench">
+  <meta name="version" content="v0.0.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>pyadi-bench</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">adibench.common module</a><ul>
+<li><a class="reference internal" href="#adibench.common.Common"><code class="docutils literal notranslate"><span class="pre">Common</span></code></a><ul>
+<li><a class="reference internal" href="#adibench.common.Common.auto_connect"><code class="docutils literal notranslate"><span class="pre">Common.auto_connect</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.auto_reconnect"><code class="docutils literal notranslate"><span class="pre">Common.auto_reconnect</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.backend"><code class="docutils literal notranslate"><span class="pre">Common.backend</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.config_file"><code class="docutils literal notranslate"><span class="pre">Common.config_file</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.config_locations"><code class="docutils literal notranslate"><span class="pre">Common.config_locations</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.connect"><code class="docutils literal notranslate"><span class="pre">Common.connect()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.disconnect"><code class="docutils literal notranslate"><span class="pre">Common.disconnect()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.query_error"><code class="docutils literal notranslate"><span class="pre">Common.query_error()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.use_config_file"><code class="docutils literal notranslate"><span class="pre">Common.use_config_file</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.Common.use_py_resource_manager"><code class="docutils literal notranslate"><span class="pre">Common.use_py_resource_manager</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#adibench.common.check_connected"><code class="docutils literal notranslate"><span class="pre">check_connected()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument"><code class="docutils literal notranslate"><span class="pre">instrument</span></code></a><ul>
+<li><a class="reference internal" href="#adibench.common.instrument.close"><code class="docutils literal notranslate"><span class="pre">instrument.close()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument.query"><code class="docutils literal notranslate"><span class="pre">instrument.query()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument.query_ascii_values"><code class="docutils literal notranslate"><span class="pre">instrument.query_ascii_values()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument.read_raw"><code class="docutils literal notranslate"><span class="pre">instrument.read_raw()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument.read_termination"><code class="docutils literal notranslate"><span class="pre">instrument.read_termination</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument.timeout"><code class="docutils literal notranslate"><span class="pre">instrument.timeout</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument.write"><code class="docutils literal notranslate"><span class="pre">instrument.write()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.common.instrument.write_termination"><code class="docutils literal notranslate"><span class="pre">instrument.write_termination</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="../index.html">
+      <img class="only-light" src="../_static/pyadi-bench-logo.svg"/>
+      <img class="only-dark" src="../_static/pyadi-bench-logo-dark.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">User Guide</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../example_usage.html">Usage Model</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="index.html">Supported Instruments</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="adibench.hittite.hmct2220.html">Hittite HMCT2220 Frequency Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.e36233a.html">Keysight E36233A Power Supply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.e5071c.html">Keysight E5071C ENA Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.e8257d.html">Keysight E8257D PSG Analog Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n5182b.html">Keysight N5182B MXG Vector Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n5232a.html">Keysight N5232A PNA-L Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n9020b.html">Keysight N9020B MXA Signal Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n9030b.html">Keysight N9030B PXA Signal Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n9040b.html">Keysight N9040B UXA Spectrum Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.rs.sma100a.html">Rohde &amp; Schwarz SMA100A Signal Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface Tools</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Frameworks</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../frameworks/pytest.html">pytest</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Special Functionality</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../config_file.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sim_testing.html">Simulator-backed testing</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Supported Instruments</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="module-adibench.common">
+<span id="adibench-common-module"></span><h1>adibench.common module<a class="headerlink" href="#module-adibench.common" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="adibench.common.Common">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">adibench.common.</span></span><span class="sig-name descname"><span class="pre">Common</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_config_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.Common" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adibench.common.Common.auto_connect">
+<span class="sig-name descname"><span class="pre">auto_connect</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#adibench.common.Common.auto_connect" title="Link to this definition"></a></dt>
+<dd><p>Automatically connect to hardware when running methods</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.common.Common.auto_reconnect">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">auto_reconnect</span></span><a class="headerlink" href="#adibench.common.Common.auto_reconnect" title="Link to this definition"></a></dt>
+<dd><p>Automatically reconnect if connection dropped</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adibench.common.Common.backend">
+<span class="sig-name descname"><span class="pre">backend</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#adibench.common.Common.backend" title="Link to this definition"></a></dt>
+<dd><p>Override pyvisa backend string (e.g. “&#64;sim”, “<a class="reference external" href="mailto:/path/to/dev&#46;yaml&#37;&#52;&#48;sim">/path/to/dev<span>&#46;</span>yaml<span>&#64;</span>sim</a>”).
+When set, takes precedence over use_py_resource_manager.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.common.Common.config_file">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">config_file</span></span><a class="headerlink" href="#adibench.common.Common.config_file" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adibench.common.Common.config_locations">
+<span class="sig-name descname"><span class="pre">config_locations</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['.',</span> <span class="pre">'/etc/']</span></em><a class="headerlink" href="#adibench.common.Common.config_locations" title="Link to this definition"></a></dt>
+<dd><p>Paths to search for config</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.Common.connect">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.Common.connect" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.Common.disconnect">
+<span class="sig-name descname"><span class="pre">disconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.Common.disconnect" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.Common.query_error">
+<span class="sig-name descname"><span class="pre">query_error</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.Common.query_error" title="Link to this definition"></a></dt>
+<dd><p>Queries for PXA error</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>AttributeError</strong> – Error</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adibench.common.Common.use_config_file">
+<span class="sig-name descname"><span class="pre">use_config_file</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#adibench.common.Common.use_config_file" title="Link to this definition"></a></dt>
+<dd><p>Use config file to get address for instrument(s)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adibench.common.Common.use_py_resource_manager">
+<span class="sig-name descname"><span class="pre">use_py_resource_manager</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#adibench.common.Common.use_py_resource_manager" title="Link to this definition"></a></dt>
+<dd><p>Use &#64;py resource manager</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="adibench.common.check_connected">
+<span class="sig-prename descclassname"><span class="pre">adibench.common.</span></span><span class="sig-name descname"><span class="pre">check_connected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.check_connected" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="adibench.common.instrument">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">adibench.common.</span></span><span class="sig-name descname"><span class="pre">instrument</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_reconnect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_py_resource_manager</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.instrument" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Shim layer between pyvisa instrument class and pyadi-bench instruments</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.instrument.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.instrument.close" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.instrument.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.instrument.query" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.instrument.query_ascii_values">
+<span class="sig-name descname"><span class="pre">query_ascii_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">converter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.instrument.query_ascii_values" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.instrument.read_raw">
+<span class="sig-name descname"><span class="pre">read_raw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.instrument.read_raw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.common.instrument.read_termination">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">read_termination</span></span><a class="headerlink" href="#adibench.common.instrument.read_termination" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.common.instrument.timeout">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">timeout</span></span><a class="headerlink" href="#adibench.common.instrument.timeout" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.common.instrument.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.common.instrument.write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.common.instrument.write_termination">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">write_termination</span></span><a class="headerlink" href="#adibench.common.instrument.write_termination" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="adibench.rs.sma100a.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Rohde &amp; Schwarz SMA100A Signal Generator</a>
+    <a href="../cli.html" title="Next document (Alt+Shift+RightArrow)" class="next">Command Line Interface Tools</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024, Travis Collins, PhD
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

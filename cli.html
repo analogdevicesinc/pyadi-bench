@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The following command line tools are available in the when the optional cli dependency is installed." name="description" />
+
+    <title>Command Line Interface Tools &#8212; pyadi-bench v0.0.1</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="_static/css/style.css?v=632a43e7" />
+    <script async="async" src="_static/app.umd.js?v=caf7608a"></script>
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="pytest" href="frameworks/pytest.html" />
+    <link rel="prev" title="adibench.common module" href="instruments/adibench.common.html" />
+   
+  
+  
+  
+  <meta name="repository" content="pyadi-bench">
+  <meta name="version" content="v0.0.1">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>pyadi-bench</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Command Line Interface Tools</a><ul>
+<li><a class="reference internal" href="#keysight-dmx">Keysight DMX</a></li>
+<li><a class="reference internal" href="#reference-apis">Reference APIs</a><ul>
+<li><a class="reference internal" href="#pyadi-benchiio">pyadi-benchiio</a><ul>
+<li><a class="reference internal" href="#pyadi-benchiio-capture-data">capture-data</a></li>
+<li><a class="reference internal" href="#pyadi-benchiio-set-dds">set-dds</a></li>
+<li><a class="reference internal" href="#pyadi-benchiio-start-server">start-server</a></li>
+<li><a class="reference internal" href="#pyadi-benchiio-stop-server">stop-server</a></li>
+<li><a class="reference internal" href="#pyadi-benchiio-transmit-data">transmit-data</a></li>
+<li><a class="reference internal" href="#pyadi-benchiio-transmit-data-clear">transmit-data-clear</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pyadi-bench">pyadi-bench</a><ul>
+<li><a class="reference internal" href="#pyadi-bench-list">list</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/pyadi-bench-logo.svg"/>
+      <img class="only-dark" src="_static/pyadi-bench-logo-dark.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">User Guide</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example_usage.html">Usage Model</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="instruments/index.html">Supported Instruments</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.hittite.hmct2220.html">Hittite HMCT2220 Frequency Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.e36233a.html">Keysight E36233A Power Supply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.e5071c.html">Keysight E5071C ENA Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.e8257d.html">Keysight E8257D PSG Analog Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n5182b.html">Keysight N5182B MXG Vector Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n5232a.html">Keysight N5232A PNA-L Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n9020b.html">Keysight N9020B MXA Signal Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n9030b.html">Keysight N9030B PXA Signal Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n9040b.html">Keysight N9040B UXA Spectrum Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.rs.sma100a.html">Rohde &amp; Schwarz SMA100A Signal Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command Line Interface Tools</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Frameworks</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="frameworks/pytest.html">pytest</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Special Functionality</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="config_file.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sim_testing.html">Simulator-backed testing</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="command-line-interface-tools">
+<h1>Command Line Interface Tools<a class="headerlink" href="#command-line-interface-tools" title="Link to this heading"></a></h1>
+<p>The following command line tools are available in the when the optional <code class="docutils literal notranslate"><span class="pre">cli</span></code> dependency is installed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pyadi-bench<span class="o">[</span>cli<span class="o">]</span>
+</pre></div>
+</div>
+<p>There are two command line tools available:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#pyadi-benchiiocli"><code class="docutils literal notranslate"><span class="pre">pyadi-benchiio</span></code></a> - A command line tool for interfacing with libiio devices.</p></li>
+<li><p><a class="reference internal" href="#pyadibenchcli"><code class="docutils literal notranslate"><span class="pre">pyadi-bench</span></code></a> - A command line tool for querying VISA based instruments.</p></li>
+</ul>
+<section id="keysight-dmx">
+<h2>Keysight DMX<a class="headerlink" href="#keysight-dmx" title="Link to this heading"></a></h2>
+<p>One of the main use cases for the CLI pyadi-bench tools is to support the Keysight Device Manager eXpert (DMX) software. The DMX software is a tool for managing and configuring Keysight instruments. The <code class="docutils literal notranslate"><span class="pre">pyadi-bench</span></code> CLI tool provides a way for the DMX software to communicate with pyadi-bench instruments and devices.</p>
+<p>Since the DMX software uses single commands to perform data capture and data generation this required additional infrastructure specifically for IIO based systems. IIO based systems do not maintain persistent buffer when leveraging custom data vectors through DMA channels. Essentially, when the contexts are closed the buffers clear and the IIO based system will revert back to the DDS data generation state. To solve this problem a backend server was implemented to maintain these buffers that is controlled by the <code class="docutils literal notranslate"><span class="pre">pyadi-benchiio</span></code> CLI tool. See the <a class="reference internal" href="#pyadi-benchiiocli">pyadi-benchiio</a> section for more information.</p>
+</section>
+<section id="reference-apis">
+<h2>Reference APIs<a class="headerlink" href="#reference-apis" title="Link to this heading"></a></h2>
+<section id="pyadi-benchiio">
+<span id="pyadi-benchiiocli"></span><h3>pyadi-benchiio<a class="headerlink" href="#pyadi-benchiio" title="Link to this heading"></a></h3>
+<p>Command line interface for pyadi-bench IIO based boards</p>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-benchiio<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-u">
+<span id="cmdoption-pyadi-benchiio-uri"></span><span class="sig-name descname"><span class="pre">-u</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--uri</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;uri&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-u" title="Link to this definition"></a></dt>
+<dd><p>URI of target device/board</p>
+</dd></dl>
+
+<section id="pyadi-benchiio-capture-data">
+<h4>capture-data<a class="headerlink" href="#pyadi-benchiio-capture-data" title="Link to this heading"></a></h4>
+<p>Capture IQ data to a file in DWTA format</p>
+<p>PROPS is a list of property=value pairs to set device properties. These are
+the properties available in the pyadi-iio class interface for the device.</p>
+<p>Example usage with ADALM-PLUTO:</p>
+<blockquote>
+<div><p>pyadi-benchiio -u ip:analog.local capture_data -f data.csv -d Pluto -c 0 -s 1024 sample_rate=1000000</p>
+</div></blockquote>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-benchiio<span class="w"> </span>capture-data<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">[</span>PROPS<span class="o">]</span>...
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-capture-data-f">
+<span id="cmdoption-pyadi-benchiio-capture-data-filename"></span><span class="sig-name descname"><span class="pre">-f</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--filename</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;filename&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-capture-data-f" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Name of file to write data to</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-capture-data-d">
+<span id="cmdoption-pyadi-benchiio-capture-data-device"></span><span class="sig-name descname"><span class="pre">-d</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--device</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;device&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-capture-data-d" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Name of device to configure</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-capture-data-c">
+<span id="cmdoption-pyadi-benchiio-capture-data-channel"></span><span class="sig-name descname"><span class="pre">-c</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--channel</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;channel&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-capture-data-c" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Channel index to capture data from. Starts from 0</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-capture-data-s">
+<span id="cmdoption-pyadi-benchiio-capture-data-samples"></span><span class="sig-name descname"><span class="pre">-s</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--samples</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;samples&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-capture-data-s" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Number of samples to capture</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-capture-data-arg-PROPS">
+<span class="sig-name descname"><span class="pre">PROPS</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-capture-data-arg-PROPS" title="Link to this definition"></a></dt>
+<dd><p>Optional argument(s)</p>
+</dd></dl>
+
+</section>
+<section id="pyadi-benchiio-set-dds">
+<h4>set-dds<a class="headerlink" href="#pyadi-benchiio-set-dds" title="Link to this heading"></a></h4>
+<p>Configure DDS</p>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-benchiio<span class="w"> </span>set-dds<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-set-dds-f">
+<span id="cmdoption-pyadi-benchiio-set-dds-frequency"></span><span class="sig-name descname"><span class="pre">-f</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--frequency</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;frequency&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-set-dds-f" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Set the frequency of the DDS in Hz</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-set-dds-a">
+<span id="cmdoption-pyadi-benchiio-set-dds-amplitude"></span><span class="sig-name descname"><span class="pre">-a</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--amplitude</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;amplitude&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-set-dds-a" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Set the amplitude of the DDS in 0-&gt;1</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-set-dds-d">
+<span id="cmdoption-pyadi-benchiio-set-dds-device"></span><span class="sig-name descname"><span class="pre">-d</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--device</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;device&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-set-dds-d" title="Link to this definition"></a></dt>
+<dd><p>IIO device driver name to use</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-set-dds-c">
+<span id="cmdoption-pyadi-benchiio-set-dds-channel"></span><span class="sig-name descname"><span class="pre">-c</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--channel</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;channel&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-set-dds-c" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Set the channel of the DDS</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-set-dds-x">
+<span id="cmdoption-pyadi-benchiio-set-dds-complex"></span><span class="sig-name descname"><span class="pre">-x</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--complex</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-set-dds-x" title="Link to this definition"></a></dt>
+<dd><p>Use complex mode</p>
+</dd></dl>
+
+</section>
+<section id="pyadi-benchiio-start-server">
+<h4>start-server<a class="headerlink" href="#pyadi-benchiio-start-server" title="Link to this heading"></a></h4>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-benchiio<span class="w"> </span>start-server<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-start-server-h">
+<span id="cmdoption-pyadi-benchiio-start-server-host"></span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--host</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;host&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-start-server-h" title="Link to this definition"></a></dt>
+<dd><p>Host to start the server on</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-start-server-p">
+<span id="cmdoption-pyadi-benchiio-start-server-port"></span><span class="sig-name descname"><span class="pre">-p</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--port</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;port&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-start-server-p" title="Link to this definition"></a></dt>
+<dd><p>Port to start the server on</p>
+</dd></dl>
+
+</section>
+<section id="pyadi-benchiio-stop-server">
+<h4>stop-server<a class="headerlink" href="#pyadi-benchiio-stop-server" title="Link to this heading"></a></h4>
+<p>Stop the server</p>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-benchiio<span class="w"> </span>stop-server<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-stop-server-p">
+<span id="cmdoption-pyadi-benchiio-stop-server-server-port"></span><span class="sig-name descname"><span class="pre">-p</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--server-port</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;server_port&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-stop-server-p" title="Link to this definition"></a></dt>
+<dd><p>Port of the server</p>
+</dd></dl>
+
+</section>
+<section id="pyadi-benchiio-transmit-data">
+<h4>transmit-data<a class="headerlink" href="#pyadi-benchiio-transmit-data" title="Link to this heading"></a></h4>
+<p>Transmit IQ data file to device through backend server</p>
+<p>File must be in DWTA format, where the first two lines are sample rate and
+center frequency, and the rest of the lines are IQ data in the format
+I, Q per line.</p>
+<p>Example usage with ADALM-PLUTO:</p>
+<blockquote>
+<div><p>pyadi-benchiio -u ip:analog.local transmit_data -f data.csv -d Pluto -c 0 sample_rate=1000000</p>
+</div></blockquote>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-benchiio<span class="w"> </span>transmit-data<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">[</span>PROPS<span class="o">]</span>...
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-f">
+<span id="cmdoption-pyadi-benchiio-transmit-data-filename"></span><span class="sig-name descname"><span class="pre">-f</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--filename</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;filename&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-f" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Name of file to write data to</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-d">
+<span id="cmdoption-pyadi-benchiio-transmit-data-device"></span><span class="sig-name descname"><span class="pre">-d</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--device</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;device&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-d" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Name of device to configure</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-c">
+<span id="cmdoption-pyadi-benchiio-transmit-data-channel"></span><span class="sig-name descname"><span class="pre">-c</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--channel</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;channel&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-c" title="Link to this definition"></a></dt>
+<dd><p><strong>Required</strong> Channel to capture data from</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-s">
+<span id="cmdoption-pyadi-benchiio-transmit-data-server-ip"></span><span class="sig-name descname"><span class="pre">-s</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--server-ip</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;server_ip&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-s" title="Link to this definition"></a></dt>
+<dd><p>IP address of the server</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-p">
+<span id="cmdoption-pyadi-benchiio-transmit-data-server-port"></span><span class="sig-name descname"><span class="pre">-p</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--server-port</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;server_port&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-p" title="Link to this definition"></a></dt>
+<dd><p>Port of the server</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-arg-PROPS">
+<span class="sig-name descname"><span class="pre">PROPS</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-arg-PROPS" title="Link to this definition"></a></dt>
+<dd><p>Optional argument(s)</p>
+</dd></dl>
+
+</section>
+<section id="pyadi-benchiio-transmit-data-clear">
+<h4>transmit-data-clear<a class="headerlink" href="#pyadi-benchiio-transmit-data-clear" title="Link to this heading"></a></h4>
+<p>Clear the transmit buffer on the server</p>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-benchiio<span class="w"> </span>transmit-data-clear<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-clear-s">
+<span id="cmdoption-pyadi-benchiio-transmit-data-clear-server-ip"></span><span class="sig-name descname"><span class="pre">-s</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--server-ip</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;server_ip&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-clear-s" title="Link to this definition"></a></dt>
+<dd><p>IP address of the server</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pyadi-benchiio-transmit-data-clear-p">
+<span id="cmdoption-pyadi-benchiio-transmit-data-clear-server-port"></span><span class="sig-name descname"><span class="pre">-p</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--server-port</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;server_port&gt;</span></span><a class="headerlink" href="#cmdoption-pyadi-benchiio-transmit-data-clear-p" title="Link to this definition"></a></dt>
+<dd><p>Port of the server</p>
+</dd></dl>
+
+</section>
+</section>
+<hr class="docutils" />
+<section id="pyadi-bench">
+<span id="pyadibenchcli"></span><h3>pyadi-bench<a class="headerlink" href="#pyadi-bench" title="Link to this heading"></a></h3>
+<p>Command line interface for pyadi-bench VISA based instruments</p>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-bench<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
+</pre></div>
+</div>
+<section id="pyadi-bench-list">
+<h4>list<a class="headerlink" href="#pyadi-bench-list" title="Link to this heading"></a></h4>
+<p>List available devices</p>
+<p class="rubric">Usage</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pyadi-bench<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="instruments/adibench.common.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">adibench.common module</a>
+    <a href="frameworks/pytest.html" title="Next document (Alt+Shift+RightArrow)" class="next">pytest</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024, Travis Collins, PhD
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

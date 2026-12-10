@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="pyadi-bench tests can run against pyvisa-sim instead of real hardware. This is what CI uses to verify that every instrument class emits the SCPI it claims to." name="description" />
+
+    <title>Simulator-backed testing &#8212; pyadi-bench v0.0.1</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="_static/css/style.css?v=632a43e7" />
+    <script async="async" src="_static/app.umd.js?v=caf7608a"></script>
+    <link rel="icon" href="_static/favicon.svg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Configuration" href="config_file.html" />
+   
+  
+  
+  
+  <meta name="repository" content="pyadi-bench">
+  <meta name="version" content="v0.0.1">
+  
+    <meta name="page_source_suffix" content=".md">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="index.html">
+          <div>pyadi-bench</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Simulator-backed testing</a><ul>
+<li><a class="reference internal" href="#how-it-works">How it works</a></li>
+<li><a class="reference internal" href="#recording-from-real-or-command-expert-emulated-hardware">Recording from real or Command Expert-emulated hardware</a></li>
+<li><a class="reference internal" href="#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="index.html">
+      <img class="only-light" src="_static/pyadi-bench-logo.svg"/>
+      <img class="only-dark" src="_static/pyadi-bench-logo-dark.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">User Guide</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="example_usage.html">Usage Model</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="instruments/index.html">Supported Instruments</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.hittite.hmct2220.html">Hittite HMCT2220 Frequency Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.e36233a.html">Keysight E36233A Power Supply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.e5071c.html">Keysight E5071C ENA Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.e8257d.html">Keysight E8257D PSG Analog Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n5182b.html">Keysight N5182B MXG Vector Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n5232a.html">Keysight N5232A PNA-L Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n9020b.html">Keysight N9020B MXA Signal Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n9030b.html">Keysight N9030B PXA Signal Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.keysight.n9040b.html">Keysight N9040B UXA Spectrum Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="instruments/adibench.rs.sma100a.html">Rohde &amp; Schwarz SMA100A Signal Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface Tools</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Frameworks</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="frameworks/pytest.html">pytest</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Special Functionality</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="config_file.html">Configuration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Simulator-backed testing</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb empty"><ol></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="simulator-backed-testing">
+<h1>Simulator-backed testing<a class="headerlink" href="#simulator-backed-testing" title="Link to this heading"></a></h1>
+<p>pyadi-bench tests can run against <a class="icon link reference external" href="https://pyvisa.readthedocs.io/projects/pyvisa-sim/" target="_blank">pyvisa-sim</a> instead of real hardware. This is what CI uses to verify that every instrument class emits the SCPI it claims to.</p>
+<section id="how-it-works">
+<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">adibench.common.Common</span></code> accepts a <code class="docutils literal notranslate"><span class="pre">backend</span></code> argument that is passed to <code class="docutils literal notranslate"><span class="pre">pyvisa.ResourceManager</span></code>. Setting <code class="docutils literal notranslate"><span class="pre">backend=&quot;&lt;yaml-path&gt;&#64;sim&quot;</span></code> swaps the live VISA layer for pyvisa-sim, which serves canned responses out of a YAML file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">adibench.keysight</span><span class="w"> </span><span class="kn">import</span> <span class="n">N5182B</span>
+
+<span class="n">sg</span> <span class="o">=</span> <span class="n">N5182B</span><span class="p">(</span>
+    <span class="n">address</span><span class="o">=</span><span class="s2">"TCPIP0::sim-n5182b::inst0::INSTR"</span><span class="p">,</span>
+    <span class="n">backend</span><span class="o">=</span><span class="s2">"tests/sim/keysight/n5182b.yaml@sim"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">sg</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+<span class="n">sg</span><span class="o">.</span><span class="n">frequency</span> <span class="o">=</span> <span class="mf">2.4e9</span>
+<span class="k">assert</span> <span class="n">sg</span><span class="o">.</span><span class="n">frequency</span> <span class="o">==</span> <span class="mf">2.4e9</span>
+</pre></div>
+</div>
+<p>Sim YAMLs live in <code class="docutils literal notranslate"><span class="pre">tests/sim/keysight/</span></code>. The CI workflow at <code class="docutils literal notranslate"><span class="pre">.github/workflows/test.yml</span></code> runs <code class="docutils literal notranslate"><span class="pre">tests/test_sim_keysight.py</span></code> against every YAML on push.</p>
+</section>
+<section id="recording-from-real-or-command-expert-emulated-hardware">
+<h2>Recording from real or Command Expert-emulated hardware<a class="headerlink" href="#recording-from-real-or-command-expert-emulated-hardware" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">scripts/dump_to_sim.py</span></code> helper captures real SCPI traffic and writes a pyvisa-sim YAML.</p>
+<p>The intended workflow is:</p>
+<ol class="arabic">
+<li><p><strong>Install Keysight Command Expert</strong> (Windows). Command Expert ships with simulator personalities for most current Keysight instruments and exposes them as VISA resources on <code class="docutils literal notranslate"><span class="pre">localhost</span></code>.</p></li>
+<li><p><strong>Configure the simulated instrument</strong> in Command Expert so it appears at a VISA address such as <code class="docutils literal notranslate"><span class="pre">TCPIP0::127.0.0.1::INSTR</span></code>.</p></li>
+<li><p><strong>Run the dump script</strong> pointing at that address:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/dump_to_sim.py<span class="w"> </span>N5182B<span class="w"> </span>TCPIP0::127.0.0.1::INSTR<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--set<span class="w"> </span><span class="nv">frequency</span><span class="o">=</span><span class="m">2</span>.4e9<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--set<span class="w"> </span><span class="nv">power</span><span class="o">=</span>-10<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--set<span class="w"> </span><span class="nv">output_enabled</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>tests/sim/keysight/n5182b.yaml
+</pre></div>
+</div>
+<p>The script walks every readable property on <code class="docutils literal notranslate"><span class="pre">N5182B</span></code> (skipping <code class="docutils literal notranslate"><span class="pre">reset</span></code>), then exercises any <code class="docutils literal notranslate"><span class="pre">--set</span> <span class="pre">name=value</span></code> setters you provide. Each captured (request, response) pair becomes a dialogue in the emitted YAML.</p>
+</li>
+<li><p><strong>Commit the YAML.</strong> From here on, CI replays it via pyvisa-sim — no instrument needed.</p></li>
+</ol>
+<p>The same script works against real hardware (drop <code class="docutils literal notranslate"><span class="pre">--backend</span></code> and use the instrument’s actual VISA address), which is useful when Command Expert doesn’t carry a simulator for your model.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The emitted YAML uses a <code class="docutils literal notranslate"><span class="pre">dialogues</span></code> block, so query responses are frozen at capture time — writes don’t update what subsequent reads return. For round-trip simulation, hand-edit the YAML to use a <code class="docutils literal notranslate"><span class="pre">properties</span></code> block (see existing files in <code class="docutils literal notranslate"><span class="pre">tests/sim/keysight/</span></code> for examples).</p></li>
+<li><p>Only properties defined directly on the instrument class are walked. Compound instruments with sub-objects (e.g., <code class="docutils literal notranslate"><span class="pre">E36233A.ch1</span></code>, <code class="docutils literal notranslate"><span class="pre">E36233A.ch2</span></code>) need to be dumped per sub-object or have setters supplied via <code class="docutils literal notranslate"><span class="pre">--set</span></code>.</p></li>
+<li><p>A passing sim test proves the SCPI string the class emits is correct, not that the instrument behaves as expected. Hardware-in-the-loop tests via the <code class="docutils literal notranslate"><span class="pre">instruments_required</span></code> pytest marker are still required for behavioral verification.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="config_file.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Configuration</a>
+    <div></div>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024, Travis Collins, PhD
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Bases: Common" name="description" />
+
+    <title>Keysight N9040B UXA Spectrum Analyzer &#8212; pyadi-bench v0.0.1</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/style.css?v=632a43e7" />
+    <script async="async" src="../_static/app.umd.js?v=caf7608a"></script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Rohde &amp; Schwarz SMA100A Signal Generator" href="adibench.rs.sma100a.html" />
+    <link rel="prev" title="Keysight N9030B PXA Signal Analyzer" href="adibench.keysight.n9030b.html" />
+   
+  
+  
+  
+  <meta name="repository" content="pyadi-bench">
+  <meta name="version" content="v0.0.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>pyadi-bench</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Keysight N9040B UXA Spectrum Analyzer</a><ul>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B"><code class="docutils literal notranslate"><span class="pre">N9040B</span></code></a><ul>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.center_frequency"><code class="docutils literal notranslate"><span class="pre">N9040B.center_frequency</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.get_marker_amplitude"><code class="docutils literal notranslate"><span class="pre">N9040B.get_marker_amplitude()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.get_peak_table"><code class="docutils literal notranslate"><span class="pre">N9040B.get_peak_table()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.id"><code class="docutils literal notranslate"><span class="pre">N9040B.id</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.measure_sfdr"><code class="docutils literal notranslate"><span class="pre">N9040B.measure_sfdr()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.peak_search_marker"><code class="docutils literal notranslate"><span class="pre">N9040B.peak_search_marker()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.peak_table"><code class="docutils literal notranslate"><span class="pre">N9040B.peak_table</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.reset"><code class="docutils literal notranslate"><span class="pre">N9040B.reset</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.screenshot"><code class="docutils literal notranslate"><span class="pre">N9040B.screenshot()</span></code></a></li>
+<li><a class="reference internal" href="#adibench.keysight.n9040b.N9040B.span"><code class="docutils literal notranslate"><span class="pre">N9040B.span</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="logo" href="../index.html">
+      <img class="only-light" src="../_static/pyadi-bench-logo.svg"/>
+      <img class="only-dark" src="../_static/pyadi-bench-logo-dark.svg"/>
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">User Guide</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../example_usage.html">Usage Model</a></li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Supported Instruments</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="adibench.hittite.hmct2220.html">Hittite HMCT2220 Frequency Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.e36233a.html">Keysight E36233A Power Supply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.e5071c.html">Keysight E5071C ENA Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.e8257d.html">Keysight E8257D PSG Analog Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n5182b.html">Keysight N5182B MXG Vector Signal Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n5232a.html">Keysight N5232A PNA-L Network Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n9020b.html">Keysight N9020B MXA Signal Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.keysight.n9030b.html">Keysight N9030B PXA Signal Analyzer</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Keysight N9040B UXA Spectrum Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adibench.rs.sma100a.html">Rohde &amp; Schwarz SMA100A Signal Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface Tools</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Frameworks</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../frameworks/pytest.html">pytest</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Special Functionality</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../config_file.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sim_testing.html">Simulator-backed testing</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Supported Instruments</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="module-adibench.keysight.n9040b">
+<span id="keysight-n9040b-uxa-spectrum-analyzer"></span><h1>Keysight N9040B UXA Spectrum Analyzer<a class="headerlink" href="#module-adibench.keysight.n9040b" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">adibench.keysight.n9040b.</span></span><span class="sig-name descname"><span class="pre">N9040B</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_config_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="adibench.common.html#adibench.common.Common" title="adibench.common.Common"><code class="xref py py-class docutils literal notranslate"><span class="pre">Common</span></code></a></p>
+<p>Keysight N9040B UXA</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.center_frequency">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">center_frequency</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.center_frequency" title="Link to this definition"></a></dt>
+<dd><p>Returns the current center frequency in Hz</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.get_marker_amplitude">
+<span class="sig-name descname"><span class="pre">get_marker_amplitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">marker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.get_marker_amplitude" title="Link to this definition"></a></dt>
+<dd><p>Get current value of marker in dBm</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.get_peak_table">
+<span class="sig-name descname"><span class="pre">get_peak_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">peak_threshold_dBm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excursion_dB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.get_peak_table" title="Link to this definition"></a></dt>
+<dd><p>Get table of peaks</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>peak_threshold_dBm (float) : Minimum threshold for peak
+excursion_dB (float) : Minimum variation to be considered a peak</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.id">
+<span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'N9040B'</span></em><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.id" title="Link to this definition"></a></dt>
+<dd><p>Substring returned by IDN query to identify the device</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.measure_sfdr">
+<span class="sig-name descname"><span class="pre">measure_sfdr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">span_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_frequency_hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level_step_dBm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.measure_sfdr" title="Link to this definition"></a></dt>
+<dd><p>Determine SFDR in dBc</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>span_hz (int optional): Set span in Hz
+center_frequency_hz (int optional): Set center frequency in Hz
+max_iterations (int optional): Maximum number of iterations to get at least 2 peaks
+level_step_dBm (float optional): Noise steps to decrease threshold until peak count &gt; 1</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.peak_search_marker">
+<span class="sig-name descname"><span class="pre">peak_search_marker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">marker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.peak_search_marker" title="Link to this definition"></a></dt>
+<dd><p>Set max peak search for a specific marker</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.peak_table">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">peak_table</span></span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.peak_table" title="Link to this definition"></a></dt>
+<dd><p>Get peak table status</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.reset">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reset</span></span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset the instrument</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.screenshot">
+<span class="sig-name descname"><span class="pre">screenshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'N9040B_sc.png'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.screenshot" title="Link to this definition"></a></dt>
+<dd><p>Takes a screenshot on PXA and returns it locally</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>filename (str): filename+path to screenshot</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="adibench.keysight.n9040b.N9040B.span">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">span</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#adibench.keysight.n9040b.N9040B.span" title="Link to this definition"></a></dt>
+<dd><p>Returns the Span in HZ</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="adibench.keysight.n9030b.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Keysight N9030B PXA Signal Analyzer</a>
+    <a href="adibench.rs.sma100a.html" title="Next document (Alt+Shift+RightArrow)" class="next">Rohde &amp; Schwarz SMA100A Signal Generator</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024, Travis Collins, PhD
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>
