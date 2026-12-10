@@ -101,12 +101,10 @@ dev = [
     "scipy",
 ]
 doc = [
-    "furo",
     "myst-parser",
     "pillow",
     "sphinx>=2.0",
     "sphinx-click",
-    "sphinx-favicon",
     "sphinx-simplepdf",
     "sphinxcontrib-mermaid",
 ]
