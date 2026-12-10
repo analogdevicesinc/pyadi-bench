@@ -1,6 +1,6 @@
 # pytest
 
-pybench can be integrated with pytest by either directly using instrument classes or by leveraging the `pytest` fixtures provided by pybench. The fixtures are designed to help manage the lifecycle of the instrument and the data acquisition process. This also includes requiring instruments for tests, or making them interchangeable based on what a user has physical access to.
+pyadi-bench can be integrated with pytest by either directly using instrument classes or by leveraging the `pytest` fixtures provided by pyadi-bench. The fixtures are designed to help manage the lifecycle of the instrument and the data acquisition process. This also includes requiring instruments for tests, or making them interchangeable based on what a user has physical access to.
 
 ## CLI options
 

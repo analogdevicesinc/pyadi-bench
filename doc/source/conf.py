@@ -13,16 +13,16 @@ sys.path.insert(0, os.path.abspath("../.."))
 # sys.path.append(os.path.abspath("./ext"))
 sys.setrecursionlimit(1500)
 
-import bench  # isort:skip
+import adibench  # isort:skip
 
 
-project = "pybench"
+project = "pyadi-bench"
 copyright = "2024, Travis Collins, PhD"
 author = "Travis Collins, PhD"
 release = "v0.0.1"
 version = release
 
-html_title = f"pybench {version}"
+html_title = f"pyadi-bench {version}"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -40,7 +40,7 @@ extensions = [
 templates_path = ["_templates"]
 exclude_patterns = []
 
-remove_from_toctrees = ["instruments/bench.common.rst"]
+remove_from_toctrees = ["instruments/adibench.common.rst"]
 # Keysight blocks curl requests
 linkcheck_ignore = [r"https://www.keysight.com/.*", r"https://keysight.com/.*"]
 
@@ -51,6 +51,6 @@ html_theme = "furo"
 html_static_path = ["_static"]
 html_favicon = "_static/favicon.svg"
 html_theme_options = {
-    "light_logo": "pybench-logo.svg",
-    "dark_logo": "pybench-logo-dark.svg",
+    "light_logo": "pyadi-bench-logo.svg",
+    "dark_logo": "pyadi-bench-logo-dark.svg",
 }

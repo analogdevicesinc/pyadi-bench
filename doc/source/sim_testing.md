@@ -1,13 +1,13 @@
 # Simulator-backed testing
 
-pybench tests can run against [pyvisa-sim](https://pyvisa.readthedocs.io/projects/pyvisa-sim/) instead of real hardware. This is what CI uses to verify that every instrument class emits the SCPI it claims to.
+pyadi-bench tests can run against [pyvisa-sim](https://pyvisa.readthedocs.io/projects/pyvisa-sim/) instead of real hardware. This is what CI uses to verify that every instrument class emits the SCPI it claims to.
 
 ## How it works
 
-`bench.common.Common` accepts a `backend` argument that is passed to `pyvisa.ResourceManager`. Setting `backend="<yaml-path>@sim"` swaps the live VISA layer for pyvisa-sim, which serves canned responses out of a YAML file.
+`adibench.common.Common` accepts a `backend` argument that is passed to `pyvisa.ResourceManager`. Setting `backend="<yaml-path>@sim"` swaps the live VISA layer for pyvisa-sim, which serves canned responses out of a YAML file.
 
 ```python
-from bench.keysight import N5182B
+from adibench.keysight import N5182B
 
 sg = N5182B(
     address="TCPIP0::sim-n5182b::inst0::INSTR",

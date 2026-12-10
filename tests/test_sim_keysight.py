@@ -12,7 +12,7 @@ import os
 
 import pytest
 
-from bench import keysight
+from adibench import keysight
 
 SIM_DIR = os.path.join(os.path.dirname(__file__), "sim", "keysight")
 

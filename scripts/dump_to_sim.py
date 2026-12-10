@@ -1,6 +1,6 @@
 """Dump a real (or Command Expert-emulated) instrument to a pyvisa-sim YAML.
 
-Connects to an instrument via a pybench class, walks every readable property
+Connects to an instrument via a pyadi-bench class, walks every readable property
 to capture SCPI queries and their responses, optionally exercises setters from
 ``--set name=value`` arguments, and writes a pyvisa-sim YAML containing all
 captured (request, response) dialogues.
@@ -21,11 +21,11 @@ import argparse
 import sys
 from typing import List, Tuple
 
-from bench import all as bench_all
+from adibench import all as bench_all
 
 
 class Recorder:
-    """Wrap pybench's ``instrument`` so every query/write is captured."""
+    """Wrap pyadi-bench's ``instrument`` so every query/write is captured."""
 
     def __init__(self, real):
         self._real = real
@@ -165,7 +165,7 @@ def _emit_yaml(class_name, address, dialogues):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument(
-        "class_name", help="Class name as exposed under bench.all (e.g. N5182B)"
+        "class_name", help="Class name as exposed under adibench.all (e.g. N5182B)"
     )
     p.add_argument(
         "address", help="VISA address of the (real or CE-emulated) instrument"
@@ -191,7 +191,7 @@ def main(argv=None):
     cls = getattr(bench_all, args.class_name, None)
     if cls is None:
         print(
-            f"Unknown class {args.class_name!r}. Make sure it is exported from bench.all.",
+            f"Unknown class {args.class_name!r}. Make sure it is exported from adibench.all.",
             file=sys.stderr,
         )
         return 2
