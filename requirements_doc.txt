@@ -1,8 +1,8 @@
-sphinx>=2.0
+sphinx>=5.2
 myst-parser
-furo
-sphinx-favicon
+https://github.com/analogdevicesinc/doctools/releases/download/latest/adi-doctools.tar.gz
 sphinxcontrib-mermaid
+sphinx-remove-toctrees
+sphinx-click
 sphinx-simplepdf
 pillow
-sphinx-click

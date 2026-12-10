@@ -94,7 +94,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./doc/build/html
-          destination_dir: main
+          keep_files: true
 
   DeployDevelopmentDoc:
     runs-on: ubuntu-latest
@@ -134,7 +134,7 @@ jobs:
         uses: mshick/add-pr-comment@v2
         with:
           message: |
-            Generated documentation for this PR is available at [Link](https://analogdevicesinc.github.io/pyadi-iio/prs/${{ github.head_ref }}/index.html)
+            Generated documentation for this PR is available at [Link](https://analogdevicesinc.github.io/pyadi-bench/prs/${{ github.head_ref }}/index.html)
 
   Deploy:
     runs-on: ubuntu-latest

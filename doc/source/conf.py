@@ -35,6 +35,7 @@ extensions = [
     "sphinxcontrib.mermaid",
     "sphinx_remove_toctrees",
     "sphinx_click",
+    "adi_doctools",
 ]
 
 templates_path = ["_templates"]
@@ -47,8 +48,11 @@ linkcheck_ignore = [r"https://www.keysight.com/.*", r"https://keysight.com/.*"]
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = "furo"
+needs_extensions = {"adi_doctools": "0.4.21"}
+
+html_theme = "cosmic"
 html_static_path = ["_static"]
+html_css_files = ["css/style.css"]
 html_favicon = "_static/favicon.svg"
 html_theme_options = {
     "light_logo": "pyadi-bench-logo.svg",
